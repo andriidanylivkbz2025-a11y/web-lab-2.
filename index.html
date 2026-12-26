@@ -4,24 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Резюме — Данилів Андрій Павлович</title>
+  <!-- 1. External CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- 2. Internal CSS -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .status-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Данилів Андрій Павлович</h1>
-    <p>Студент спеціальності «Кібербезпека» | Початківець у веброзробці та Python-розробці</p>
-    <nav aria-label="Навігація по розділах резюме">
-      <ul>
-        <li><a href="#about">Про мене</a></li>
-        <li><a href="#experience">Досвід та проєкти</a></li>
-        <li><a href="#education">Освіта</a></li>
-        <li><a href="#skills">Навички</a></li>
-        <li><a href="#contacts">Контакти</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="hero-info">
+          <h1>Данилів Андрій Павлович</h1>
+          <p class="subtitle">Студент спеціальності «Кібербезпека» | Початківець у веброзробці та Python-розробці</p>
+          <span class="status-badge">НУ «Львівська політехніка» • Група КБ-21з</span>
+        </div>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Перемкнути тему">
+          Нічна тема
+        </button>
+      </div>
+      <nav class="main-nav" aria-label="Навігація по розділах резюме">
+        <ul>
+          <li><a href="#about">Про мене</a></li>
+          <li><a href="#experience">Досвід та проєкти</a></li>
+          <li><a href="#reviews">Відгуки</a></li>
+          <li><a href="#education">Освіта</a></li>
+          <li><a href="#skills">Навички</a></li>
+          <li><a href="#contacts">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section id="about">
+  <main class="container cv-grid">
+    <section id="about" class="card card-wide">
       <h2>Про мене</h2>
       <p>
         Студент 2-го курсу Національного університету «Львівська політехніка» (група КБ-21з).
@@ -30,12 +59,12 @@
       </p>
     </section>
 
-    <section id="experience">
+    <section id="experience" class="card card-wide">
       <h2>Досвід та навчальні проєкти</h2>
 
-      <article>
+      <article class="project-item">
         <h3>Утиліта аналізу вразливостей CVE через NVD API 2.0</h3>
-        <p><strong>Роль:</strong> Python-розробник (навчальний проєкт, 2026)</p>
+        <p class="meta"><strong>Роль:</strong> Python-розробник (навчальний проєкт, 2026)</p>
         <ul>
           <li>Реалізовано клієнт для NVD CVE API 2.0 із перевіркою структури JSON та обробкою мережевих і HTTP-помилок.</li>
           <li>Відокремлено модуль отримання даних від логіки аналізу оцінок CVSS v3.1.</li>
@@ -43,9 +72,9 @@
         </ul>
       </article>
 
-      <article>
+      <article class="project-item">
         <h3>Вебсервіс обліку подій автентифікації</h3>
-        <p><strong>Роль:</strong> Backend-розробник (навчальний проєкт, 2026)</p>
+        <p class="meta"><strong>Роль:</strong> Backend-розробник (навчальний проєкт, 2026)</p>
         <ul>
           <li>Розроблено REST API на базі Python (FastAPI) для фіксації та аналізу подій входу користувачів.</li>
           <li>Налаштовано валідацію вхідних даних за допомогою Pydantic та роботу з реляційною базою даних.</li>
@@ -53,33 +82,80 @@
       </article>
     </section>
 
-    <section id="education">
+    <section id="reviews" class="card card-wide">
+      <h2>Відгуки попередніх роботодавців</h2>
+      <div id="comments-container" class="comments-grid">
+        <p class="meta">Завантаження відгуків із сервера...</p>
+      </div>
+    </section>
+
+    <section id="education" class="card">
       <h2>Освіта</h2>
       <article>
         <h3>Національний університет «Львівська політехніка»</h3>
         <p>Бакалавр, спеціальність 125 «Кібербезпека», Інститут комп'ютерних технологій, автоматики та метрології</p>
-        <p>Період навчання: 2025 — теперішній час (2-й курс, група КБ-21з)</p>
+        <p class="meta">Період навчання: 2025 — теперішній час (2-й курс, група КБ-21з)</p>
       </article>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="card">
       <h2>Технічні навички</h2>
-      <ul>
-        <li><strong>Мови та розмітка:</strong> Python, HTML5, базовий JavaScript (JSX), SQL</li>
-        <li><strong>Фреймворки та інструменти:</strong> FastAPI, React, Vite, pytest, Ruff</li>
+      <ul class="skills-list">
+        <li><strong>Мови та розмітка:</strong> Python, HTML5, CSS3, JavaScript (ES6+), SQL</li>
+        <li><strong>Фреймворки та інструменти:</strong> FastAPI, React, Vite, Tailwind CSS, pytest, Ruff</li>
         <li><strong>Контроль версій та середовище:</strong> Git, GitHub, VS Code, Chrome DevTools</li>
         <li><strong>Кібербезпека та мережі:</strong> HTTP/HTTPS, TLS, аналіз CVE/CVSS v3.1, базове мережеве адміністрування</li>
       </ul>
     </section>
   </main>
 
-  <footer id="contacts">
-    <h2>Контакти</h2>
-    <ul>
-      <li>GitHub: <a href="https://github.com/andriidanylivkbz2025-a11y" target="_blank" rel="noopener noreferrer">github.com/andriidanylivkbz2025-a11y</a></li>
-      <li>Університет: <a href="https://lpnu.ua" target="_blank" rel="noopener noreferrer">НУ «Львівська політехніка»</a></li>
-    </ul>
-    <p>&copy; 2026 Данилів Андрій Павлович</p>
+  <footer id="contacts" class="site-footer">
+    <div class="container footer-inner">
+      <h2>Контакти</h2>
+      <ul class="contacts-list">
+        <li>GitHub: <a href="https://github.com/andriidanylivkbz2025-a11y" target="_blank" rel="noopener noreferrer">github.com/andriidanylivkbz2025-a11y</a></li>
+        <li>Університет: <a href="https://lpnu.ua" target="_blank" rel="noopener noreferrer">НУ «Львівська політехніка»</a></li>
+      </ul>
+
+      <div id="system-info" class="system-info">
+        <h3>Системна інформація (localStorage)</h3>
+        <ul id="storage-list" class="storage-list"></ul>
+      </div>
+
+      <!-- 3. Inline CSS -->
+      <p style="margin-top: 14px; font-size: 0.85rem; letter-spacing: 0.04em; color: #94a3b8;">&copy; 2026 Данилів Андрій Павлович</p>
+    </div>
   </footer>
+
+  <!-- Модальне вікно форми зворотного зв'язку (з'являється через 1 хвилину) -->
+  <div id="feedback-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h2 id="modal-title">Зворотний зв'язок</h2>
+        <button id="close-modal" class="modal-close" type="button" aria-label="Закрити">&times;</button>
+      </div>
+      <form action="https://formspree.io/f/mkjbkzyq" method="POST" class="feedback-form">
+        <label>
+          Ім'я
+          <input type="text" name="name" required placeholder="Ваше ім'я">
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="example@email.com">
+        </label>
+        <label>
+          Номер телефону
+          <input type="tel" name="phone" required placeholder="+380XXXXXXXXX">
+        </label>
+        <label>
+          Повідомлення
+          <textarea name="message" rows="4" required placeholder="Введіть ваше повідомлення..."></textarea>
+        </label>
+        <button type="submit" class="submit-btn">Надіслати</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
